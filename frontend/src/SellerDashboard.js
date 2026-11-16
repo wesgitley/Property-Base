@@ -135,7 +135,7 @@ export default function SellerDashboard({
   onSwitchToAdmin,
 }) {
   // Navigation & layout state
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() => (typeof window !== 'undefined' ? window.innerWidth > 768 : true));
   const [activeNav, setActiveNav] = useState('listings');
 
   // Identify user storage key so each account has isolated listings, offers & listing MFA codes
@@ -2083,9 +2083,18 @@ export default function SellerDashboard({
   );
 
   return (
-    <div style={styles.appWrapper}>
+    <div style={styles.appWrapper} className="seller-app-wrapper">
+      {/* Mobile Sidebar Backdrop */}
+      {isSidebarOpen && (
+        <div
+          className="seller-sidebar-backdrop"
+          onClick={() => setIsSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
       {/* ──────────────── 1. COLLAPSIBLE SIDEBAR ──────────────── */}
       <aside
+        className={`seller-sidebar ${isSidebarOpen ? 'open' : 'closed'}`}
         style={{
           ...styles.sidebar,
           width: isSidebarOpen ? '260px' : '78px',
@@ -2121,6 +2130,7 @@ export default function SellerDashboard({
               setActiveNav('listings');
               setSelectedProperty(null);
               setIsMessagesUnlocked(false);
+              if (typeof window !== 'undefined' && window.innerWidth <= 768) setIsSidebarOpen(false);
             }}
             style={activeNav === 'listings' ? styles.navItemActive : styles.navItem}
           >
@@ -2134,7 +2144,10 @@ export default function SellerDashboard({
           </button>
 
           <button
-            onClick={() => handleNavigateToMessages()}
+            onClick={() => {
+              handleNavigateToMessages();
+              if (typeof window !== 'undefined' && window.innerWidth <= 768) setIsSidebarOpen(false);
+            }}
             style={activeNav === 'messages' ? styles.navItemActive : styles.navItem}
           >
             <MessageSquare size={20} />
@@ -2150,6 +2163,7 @@ export default function SellerDashboard({
             onClick={() => {
               setActiveNav('settings');
               setIsMessagesUnlocked(false);
+              if (typeof window !== 'undefined' && window.innerWidth <= 768) setIsSidebarOpen(false);
             }}
             style={activeNav === 'settings' ? styles.navItemActive : styles.navItem}
           >
@@ -2214,17 +2228,19 @@ export default function SellerDashboard({
       {/* ──────────────── 2. MAIN CONTENT AREA ──────────────── */}
       <div style={styles.mainWrapper}>
         {/* Top Header Bar */}
-        <header style={styles.topHeader}>
-          <div style={styles.headerLeft}>
+        <header style={styles.topHeader} className="seller-top-header">
+          <div style={styles.headerLeft} className="seller-header-left">
             <button
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
               style={styles.mobileHamburger}
+              className="mobile-hamburger-btn"
+              aria-label="Toggle Navigation Menu"
             >
               <Menu size={20} />
             </button>
             <div>
-              <h2 style={styles.pageTitle}>Seller Command Center</h2>
-              <p style={styles.pageDate}>
+              <h2 style={styles.pageTitle} className="seller-page-title">Seller Command Center</h2>
+              <p style={styles.pageDate} className="seller-page-date">
                 {new Date().toLocaleDateString('en-US', {
                   weekday: 'long',
                   year: 'numeric',
@@ -2235,10 +2251,11 @@ export default function SellerDashboard({
             </div>
           </div>
 
-          <div style={styles.headerRight}>
+          <div style={styles.headerRight} className="seller-header-right">
             <button
               onClick={() => setIsAddModalOpen(true)}
               style={styles.primaryAddBtn}
+              className="seller-primary-add-btn"
             >
               <Plus size={18} />
               <span>Add New Property</span>
@@ -2294,16 +2311,16 @@ export default function SellerDashboard({
               </div>
             </div>
 
-            <form onSubmit={handleSavePropertyChanges} style={styles.detailCard}>
-              <div style={styles.detailHeader}>
+            <form onSubmit={handleSavePropertyChanges} style={styles.detailCard} className="seller-detail-card">
+              <div style={styles.detailHeader} className="seller-detail-header">
                 <div>
                   <span style={styles.categoryPill}>{editFormData.property_type}</span>
-                  <h1 style={styles.detailTitle}>{editFormData.title}</h1>
+                  <h1 style={styles.detailTitle} className="seller-detail-title">{editFormData.title}</h1>
                   <p style={styles.detailLoc}>
                     <MapPin size={16} color="#6366F1" /> {editFormData.location}
                   </p>
                 </div>
-                <div style={styles.detailPriceTag}>
+                <div style={styles.detailPriceTag} className="seller-detail-price">
                   {formatCurrency(editFormData.price)}
                 </div>
               </div>
@@ -2356,7 +2373,7 @@ export default function SellerDashboard({
               )}
 
               {/* Form Grid */}
-              <div style={styles.formGrid}>
+              <div style={styles.formGrid} className="responsive-form-grid">
                 <div style={styles.formCol}>
                   <label style={styles.fieldLabel}>Property Title / Header</label>
                   <input
@@ -2583,9 +2600,9 @@ export default function SellerDashboard({
           </div>
         ) : (
           /* ──────────────── NORMAL DASHBOARD VIEW (FLOW) ──────────────── */
-          <div style={styles.contentScroll}>
+          <div style={styles.contentScroll} className="seller-content-scroll">
             {/* ── METRICS OVERVIEW ROW ── */}
-            <div style={styles.statsRow}>
+            <div style={styles.statsRow} className="seller-stats-row">
               <div style={styles.statBox}>
                 <div style={styles.statIconBoxIndigo}>
                   <Building2 size={22} color="#4F46E5" />
@@ -2839,7 +2856,7 @@ export default function SellerDashboard({
                 </div>
               )}
 
-              <div style={styles.sectionHeader}>
+              <div style={styles.sectionHeader} className="seller-section-header">
                 <div>
                   <div style={styles.titleBadgeRow}>
                     <h3 style={styles.sectionTitle}>My Listings</h3>
@@ -2879,8 +2896,8 @@ export default function SellerDashboard({
                 </div>
 
                 {/* Filters & Add Property */}
-                <div style={styles.filterControls}>
-                  <div style={styles.searchBox}>
+                <div style={styles.filterControls} className="seller-filter-controls">
+                  <div style={styles.searchBox} className="seller-search-box">
                     <Search size={16} color="#94A3B8" />
                     <input
                       type="text"
@@ -2899,7 +2916,7 @@ export default function SellerDashboard({
                     )}
                   </div>
 
-                  <div style={styles.statusPillGroup}>
+                  <div style={styles.statusPillGroup} className="seller-status-pills">
                     {['ALL', 'ACTIVE', 'PENDING', 'SOLD'].map((st) => (
                       <button
                         key={st}
@@ -2943,7 +2960,7 @@ export default function SellerDashboard({
                   </div>
                 </div>
               ) : (
-                <div style={styles.listingsGrid}>
+                <div style={styles.listingsGrid} className="seller-listings-grid">
                   {filteredListings.map((prop) => (
                     <div key={prop.id} style={styles.propertyCard}>
                       {/* Photo Thumbnail */}
@@ -3101,7 +3118,7 @@ export default function SellerDashboard({
 
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
                   {/* Offer Status Filter Pills */}
-                  <div style={styles.statusPillGroup}>
+                  <div style={styles.statusPillGroup} className="seller-status-pills">
                     {['ALL', 'PENDING', 'ACCEPTED', 'DECLINED'].map((st) => (
                       <button
                         key={st}
@@ -3753,7 +3770,7 @@ export default function SellerDashboard({
                           </div>
 
                           {/* Filter Tabs */}
-                          <div style={styles.statusPillGroup}>
+                          <div style={styles.statusPillGroup} className="seller-status-pills">
                             {[
                               { key: 'ALL', label: `All (${allInboxThreads.length})` },
                               { key: 'UNREAD', label: `Unread (${unreadCount})` },
@@ -3782,6 +3799,7 @@ export default function SellerDashboard({
 
                         {/* Main Split Inbox Layout */}
                         <div
+                          className="seller-messages-split"
                           style={{
                             display: 'grid',
                             gridTemplateColumns: 'minmax(290px, 360px) 1fr',
@@ -4503,7 +4521,7 @@ export default function SellerDashboard({
                     )}
                   </div>
 
-                  <div style={styles.formGrid}>
+                  <div style={styles.formGrid} className="responsive-form-grid">
                     <div style={styles.formCol}>
                       <label style={styles.fieldLabel}>First Name</label>
                       <input
@@ -4816,7 +4834,7 @@ export default function SellerDashboard({
                         Linked Credit Card & Bank Account Details
                       </div>
 
-                      <div style={styles.formGrid}>
+                      <div style={styles.formGrid} className="responsive-form-grid">
                         <div style={styles.formCol}>
                           <label style={styles.fieldLabel}>Cardholder / Account Holder Name</label>
                           <input
@@ -5375,6 +5393,7 @@ export default function SellerDashboard({
 
                 {/* Permanent Account Deletion Card */}
                 <div
+                  className="settings-danger-card"
                   style={{
                     ...styles.detailCard,
                     marginTop: '22px',
@@ -5383,6 +5402,7 @@ export default function SellerDashboard({
                   }}
                 >
                   <div
+                    className="settings-danger-inner"
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -5421,6 +5441,7 @@ export default function SellerDashboard({
 
                     <button
                       type="button"
+                      className="settings-danger-btn"
                       onClick={handleRequestDeleteAccount}
                       style={{
                         display: 'inline-flex',
@@ -5450,8 +5471,8 @@ export default function SellerDashboard({
 
       {/* ──────────────── 3. ADD NEW PROPERTY MODAL ──────────────── */}
       {isAddModalOpen && (
-        <div style={styles.modalOverlay}>
-          <div style={styles.modalCard}>
+        <div style={styles.modalOverlay} className="seller-modal-overlay">
+          <div style={styles.modalCard} className="seller-modal-card">
             <div style={styles.modalHeader}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <div style={styles.modalIconBox}>
@@ -5472,8 +5493,8 @@ export default function SellerDashboard({
               </button>
             </div>
 
-            <form onSubmit={handleCreateProperty} style={{ padding: '24px' }}>
-              <div style={styles.formGrid}>
+            <form onSubmit={handleCreateProperty} style={{ padding: '24px' }} className="seller-modal-form">
+              <div style={styles.formGrid} className="responsive-form-grid">
                 <div style={{ ...styles.formCol, gridColumn: 'span 2' }}>
                   <label style={styles.fieldLabel}>Property Title *</label>
                   <input
@@ -5769,8 +5790,8 @@ export default function SellerDashboard({
 
       {/* ──────────────── 4. REVIEW OFFER MODAL ──────────────── */}
       {reviewingOffer && (
-        <div style={styles.modalOverlay}>
-          <div style={styles.modalCard}>
+        <div style={styles.modalOverlay} className="seller-modal-overlay">
+          <div style={styles.modalCard} className="seller-modal-card">
             <div style={styles.modalHeader}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <div style={styles.modalIconBox}>
@@ -5892,8 +5913,8 @@ export default function SellerDashboard({
 
       {/* ──────────────── 5. REPLY MESSAGE CLIENT MODAL ──────────────── */}
       {messagingOffer && (
-        <div style={styles.modalOverlay}>
-          <div style={styles.modalCard}>
+        <div style={styles.modalOverlay} className="seller-modal-overlay">
+          <div style={styles.modalCard} className="seller-modal-card">
             <div style={styles.modalHeader}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <div style={styles.modalIconBox}>
@@ -5956,8 +5977,8 @@ export default function SellerDashboard({
 
       {/* ──────────────── 6. STEP-UP IDENTITY VERIFICATION MODAL (ANTI-ATO) ──────────────── */}
       {stepUpModal.isOpen && (
-        <div style={styles.modalOverlay}>
-          <div style={{ ...styles.modalCard, width: '500px' }}>
+        <div style={styles.modalOverlay} className="seller-modal-overlay">
+          <div style={{ ...styles.modalCard, width: '500px' }} className="seller-modal-card">
             <div style={styles.modalHeader}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <div
@@ -6337,8 +6358,8 @@ export default function SellerDashboard({
 
       {/* ──────────────── 6B. FINANCIALS DUAL STEP-UP VERIFICATION MODAL ──────────────── */}
       {financialsMfaModal.isOpen && (
-        <div style={styles.modalOverlay}>
-          <div style={{ ...styles.modalCard, width: '540px', maxWidth: '95vw' }}>
+        <div style={styles.modalOverlay} className="seller-modal-overlay">
+          <div style={{ ...styles.modalCard, width: '540px', maxWidth: '95vw' }} className="seller-modal-card">
             <div style={styles.modalHeader}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <div

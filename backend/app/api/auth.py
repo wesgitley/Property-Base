@@ -595,14 +595,20 @@ def _issue_contextual_push_challenge(
 
     dispatch_res = SimulatedMailbox.send_email(
         to_email=user.email,
-        subject=f"Property Base Security Push — Tap Matching Number ({location_label})",
+        subject=f"Property Base Verification: [{expected_number}] — Confirm Sign-In",
         body_text=(
-            f"Contextual Sign-In Push Notification for {user.email}\n"
-            f"Location: {location_label}\n"
-            f"Device: {device_info}\n"
-            f"IP Address: {client_ip}\n"
-            f"Time: {timestamp_str}\n\n"
-            f"Tap the matching 2-digit number from the 3 options ({', '.join(choices_list)}) in this email to approve access."
+            f"Property Base Sign-In Verification\n"
+            f"===================================\n"
+            f"Your 2-digit verification number is: [{expected_number}]\n\n"
+            f"Sign-in context:\n"
+            f"- Account: {user.email}\n"
+            f"- Location: {location_label}\n"
+            f"- Device: {device_info}\n"
+            f"- IP Address: {client_ip}\n"
+            f"- Time: {timestamp_str}\n\n"
+            f"To approve this login, tap the matching number [{expected_number}] from the 3 options in this email or open this link:\n"
+            f"{approval_submit_url}?action=approve&entered_number={expected_number}\n\n"
+            f"If this was not you, deny and report at:\n{deny_url}"
         ),
         category="MFA_CONTEXTUAL_PUSH",
         payload_data={

@@ -381,10 +381,10 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
   const inspected = getForensicDetails(selectedEvent);
 
   return (
-    <div style={styles.container}>
+    <div style={styles.container} className="admin-container">
       {/* ── TOP NAVIGATION BAR ── */}
-      <header style={styles.topNav}>
-        <div style={styles.navLeft}>
+      <header style={styles.topNav} className="admin-top-nav">
+        <div style={styles.navLeft} className="admin-nav-left">
           <div style={styles.logoBadge}>
             <ShieldCheck size={26} color="#4F46E5" />
           </div>
@@ -420,7 +420,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
           </div>
         </div>
 
-        <div style={styles.navRight}>
+        <div style={styles.navRight} className="admin-nav-right">
           <div style={styles.adminProfile}>
             <User size={16} color="#94A3B8" />
             <div style={{ textAlign: 'right' }}>
@@ -494,7 +494,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
       )}
 
       {/* ── HERO METRICS CARDS ── */}
-      <div style={styles.metricsGrid}>
+      <div style={styles.metricsGrid} className="admin-metrics-grid">
         <div style={styles.metricCard}>
           <div style={styles.metricHeader}>
             <span style={styles.metricLabel}>Total Flagged Sessions</span>
@@ -630,8 +630,8 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
       )}
 
       {/* ── MAIN CONTENT TABS ── */}
-      <div style={styles.tabsContainer}>
-        <div style={styles.tabButtons}>
+      <div style={styles.tabsContainer} className="admin-tabs-container">
+        <div style={styles.tabButtons} className="admin-tab-buttons">
           <button
             onClick={() => setActiveTab('sessions')}
             style={activeTab === 'sessions' ? styles.tabBtnActive : styles.tabBtn}
@@ -969,7 +969,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
           {/* Confusion Matrix Card */}
           <div style={styles.confusionCard}>
             <h4 style={styles.cardHeader}>Held-Out Confusion Matrix ({modelMetrics?.test_sample_count || 500} Test Sessions)</h4>
-            <div style={styles.matrixGrid}>
+            <div style={styles.matrixGrid} className="admin-matrix-grid">
               <div style={styles.matrixBoxGreen}>
                 <div style={styles.matrixCount}>{modelMetrics?.confusion_matrix?.tp ?? 125}</div>
                 <div style={styles.matrixLabel}>True Positives (ATO Attacks Detected)</div>

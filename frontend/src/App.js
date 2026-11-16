@@ -938,13 +938,13 @@ export default function App() {
   }
 
   return (
-    <div style={styles.outerContainer}>
-      <div style={styles.cardWrapper}>
+    <div style={styles.outerContainer} className="auth-outer-container">
+      <div style={styles.cardWrapper} className="auth-card-wrapper">
         {/* Left Side: Brand Image / Hero Panel */}
-        <div style={styles.heroSide}>
-          <div style={styles.heroOverlay}>
-            <div style={styles.heroBranding}>
-              <div style={styles.logoPill}>
+        <div style={styles.heroSide} className="auth-hero-side">
+          <div style={styles.heroOverlay} className="auth-hero-overlay">
+            <div style={styles.heroBranding} className="hero-branding">
+              <div style={styles.logoPill} className="logo-pill">
                 <ShieldCheck size={28} color="#ffffff" />
                 <span style={styles.logoText}>Property Base</span>
               </div>
@@ -953,7 +953,7 @@ export default function App() {
                 Your real estate, securely managed.
               </p>
             </div>
-            <div style={styles.badgeRow}>
+            <div style={styles.badgeRow} className="badge-row">
               <div style={styles.secureBadge}>Secure Property Selling & Listing Management</div>
               <div style={styles.secureBadge}>Multi-Stream Account Takeover (ATO) Fraud Defense</div>
               <div style={styles.secureBadge}>High-Performance Unified Architecture</div>
@@ -962,7 +962,7 @@ export default function App() {
         </div>
 
         {/* Right Side: Authentication Forms */}
-        <div style={styles.formSide}>
+        <div style={styles.formSide} className="auth-form-side">
           {/* Top Brand Header */}
           <div style={styles.headerBlock}>
             <div style={styles.hexLogoBox}>
@@ -1151,7 +1151,7 @@ export default function App() {
                     <p style={styles.formSubheading}>Register as a verified property seller</p>
                   </div>
 
-                  <div style={styles.nameRow}>
+                  <div style={styles.nameRow} className="auth-name-row">
                     <div style={{ ...styles.inputGroup, flex: 1, marginBottom: 0 }}>
                       <span style={styles.inputIcon}><User size={18} color="#6366F1" /></span>
                       <input
@@ -1188,7 +1188,7 @@ export default function App() {
                     />
                   </div>
 
-                  <div style={{ display: 'flex', gap: '8px', marginBottom: '18px' }}>
+                  <div style={{ display: 'flex', gap: '8px', marginBottom: '18px' }} className="auth-phone-row">
                     <div style={{ width: '145px', flexShrink: 0 }}>
                       <select
                         value={regCountryCode}
@@ -1313,7 +1313,7 @@ export default function App() {
                   )}
 
                   {/* Prominent 2-Digit Number Display Card */}
-                  <div style={{
+                  <div className="auth-push-box" style={{
                     background: 'linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%)',
                     border: '2px solid #6366F1',
                     borderRadius: '16px',
@@ -1332,7 +1332,7 @@ export default function App() {
                     }}>
                       Tap This Matching Number in Your Email
                     </div>
-                    <div style={{
+                    <div className="push-number" style={{
                       fontSize: '56px',
                       fontWeight: '900',
                       color: '#1E1B4B',
@@ -1374,6 +1374,46 @@ export default function App() {
                         </>
                       )}
                     </div>
+
+                    {/* Direct One-Tap Approval from Current Device */}
+                    {pushStatus === 'PENDING' && (
+                      <div style={{ marginTop: '16px' }}>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            if (!pushChallengeId || !pushNumber) return;
+                            try {
+                              setLoading(true);
+                              await fetch(
+                                `${API_BASE}/auth/mfa/push-challenge/${pushChallengeId}/respond?action=approve&entered_number=${encodeURIComponent(pushNumber)}`,
+                                { method: 'GET' }
+                              );
+                            } catch (e) {
+                              // polling will handle state transition
+                            } finally {
+                              setLoading(false);
+                            }
+                          }}
+                          style={{
+                            background: '#10B981',
+                            color: '#FFFFFF',
+                            border: 'none',
+                            borderRadius: '10px',
+                            padding: '10px 18px',
+                            fontSize: '13px',
+                            fontWeight: '700',
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            boxShadow: '0 4px 12px rgba(16, 185, 129, 0.25)',
+                          }}
+                        >
+                          <CheckCircle size={15} />
+                          <span>Approve on this device (Tap {pushNumber})</span>
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   {/* Contextual Login Telemetry Displayed in Push Notification */}
