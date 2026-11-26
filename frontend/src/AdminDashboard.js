@@ -389,7 +389,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
             <ShieldCheck size={26} color="#4F46E5" />
           </div>
           <div>
-            <div style={styles.brandTitleRow}>
+            <div style={styles.brandTitleRow} className="admin-brand-row">
               <h1 style={styles.navBrand}>Property Base</h1>
               <span style={styles.socBadge}>SOC CONTROL ROOM</span>
               <button
@@ -416,12 +416,12 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
                 <Clock size={12} /> Synced: {lastRefreshedAt.toLocaleTimeString()}
               </span>
             </div>
-            <p style={styles.navSub}>Account Takeover (ATO) Real-Time Monitoring, Live Incident Reports & Forensic Audit Console</p>
+            <p style={styles.navSub} className="admin-nav-sub">Account Takeover (ATO) Real-Time Monitoring, Live Incident Reports & Forensic Audit Console</p>
           </div>
         </div>
 
         <div style={styles.navRight} className="admin-nav-right">
-          <div style={styles.adminProfile}>
+          <div style={styles.adminProfile} className="admin-profile-chip">
             <User size={16} color="#94A3B8" />
             <div style={{ textAlign: 'right' }}>
               <div style={styles.adminEmail}>{user.email}</div>
@@ -472,6 +472,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
       {/* ── NOTIFICATION BANNER ── */}
       {statusMessage && (
         <div
+          className="admin-banner"
           style={
             statusMessage.type === 'error'
               ? styles.errorBanner
@@ -538,7 +539,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
 
       {/* ── LIVE INCIDENT & EMAIL NOTIFICATION REPORT STREAM ── */}
       {recentHighRiskLogs.length > 0 && (
-        <div style={{ padding: '0 28px 12px' }}>
+        <div style={{ padding: '0 28px 12px' }} className="admin-section-pad">
           <div
             style={{
               backgroundColor: '#0F172A',
@@ -575,7 +576,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
                 gap: '10px',
               }}
             >
@@ -658,10 +659,10 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
 
       {/* ── TAB 1: FLAGGED SESSIONS & OVERRIDES ── */}
       {activeTab === 'sessions' && (
-        <div style={styles.tabContent}>
+        <div style={styles.tabContent} className="admin-tab-content">
           {/* Controls Bar */}
-          <div style={styles.filterBar}>
-            <div style={styles.searchBox}>
+          <div style={styles.filterBar} className="admin-filter-bar">
+            <div style={styles.searchBox} className="admin-search-box">
               <Search size={16} color="#94A3B8" />
               <input
                 type="text"
@@ -680,7 +681,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
               )}
             </div>
 
-            <div style={styles.tierFilterGroup}>
+            <div style={styles.tierFilterGroup} className="admin-tier-group">
               <span style={styles.filterLabel}>Filter Tier:</span>
               <button
                 onClick={() => setTierFilter('ALL')}
@@ -713,9 +714,9 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
               </p>
             </div>
           ) : (
-            <div style={styles.tableCard}>
+            <div style={styles.tableCard} className="admin-sessions-card">
               <div style={styles.tableResponsive}>
-                <table style={styles.table}>
+                <table style={styles.table} className="admin-sessions-table">
                   <thead>
                     <tr style={styles.tableHeaderRow}>
                       <th style={styles.th}>User / Account</th>
@@ -743,7 +744,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
                           title="Click to inspect full user profile, location, and post-ATO telemetry"
                         >
                           {/* User Email */}
-                          <td style={styles.td}>
+                          <td style={styles.td} data-label="User">
                             <div style={{ fontWeight: 600, color: '#0F172A', fontSize: 13 }}>
                               {fc.user_details?.full_name || session.email}
                             </div>
@@ -754,7 +755,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
                           </td>
 
                           {/* Risk Score & Tier (0.0 - 1.0) */}
-                          <td style={styles.td}>
+                          <td style={styles.td} data-label="Risk Score">
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                               <span
                                 style={
@@ -779,7 +780,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
                           </td>
 
                           {/* Triggered Activity & Cause */}
-                          <td style={styles.td}>
+                          <td style={styles.td} data-label="Activity">
                             <div style={{ fontWeight: 600, color: '#1E293B', fontSize: 12, maxWidth: 250 }}>
                               {fc.triggered_activity || 'Suspicious Session Activity'}
                             </div>
@@ -791,7 +792,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
                           </td>
 
                           {/* Automated Action */}
-                          <td style={styles.td}>
+                          <td style={styles.td} data-label="Action">
                             <span
                               style={
                                 session.action_taken === 'TEMPORARILY_LOCK'
@@ -812,7 +813,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
                           </td>
 
                           {/* Deviation Streams Breakdown */}
-                          <td style={styles.td}>
+                          <td style={styles.td} data-label="Streams">
                             <div style={styles.deviationRow}>
                               <span style={styles.devTag} title="Behavioral: Keystroke & Mouse dynamics deviation (0.0-1.0)">
                                 Bio: {formatRiskScore(session.behavior_deviation_score)}
@@ -827,7 +828,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
                           </td>
 
                           {/* IP & Geolocation */}
-                          <td style={styles.td}>
+                          <td style={styles.td} data-label="Location">
                             <div style={{ fontSize: 12, fontWeight: 600, color: '#334155' }}>
                               📍 {session.geolocation?.city || 'Nairobi'}, {session.geolocation?.country || 'Kenya'}
                             </div>
@@ -837,7 +838,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
                           </td>
 
                           {/* Timestamp */}
-                          <td style={styles.td}>
+                          <td style={styles.td} data-label="Time">
                             <div style={{ fontSize: 12, color: '#64748B' }}>
                               {new Date(session.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                             </div>
@@ -847,7 +848,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
                           </td>
 
                           {/* SOC Overrides & Inspect */}
-                          <td style={{ ...styles.td, textAlign: 'right' }} onClick={(e) => e.stopPropagation()}>
+                          <td style={{ ...styles.td, textAlign: 'right' }} data-label="Actions" className="admin-actions-cell" onClick={(e) => e.stopPropagation()}>
                             <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
                               <button
                                 onClick={() => setSelectedEvent(session)}
@@ -912,7 +913,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
 
       {/* ── TAB 2: MODEL METRICS & MOE INTELLIGENCE ── */}
       {activeTab === 'metrics' && (
-        <div style={styles.tabContent}>
+        <div style={styles.tabContent} className="admin-tab-content">
           <div style={styles.metricsTopBanner}>
             <div>
               <h3 style={{ margin: '0 0 4px', fontSize: 16, color: '#0F172A' }}>
@@ -993,7 +994,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
 
       {/* ── TAB 3: SYSTEM AUDIT TRAIL (0.0 - 1.0 SCORES + CLICKABLE FORENSIC INSPECTOR) ── */}
       {activeTab === 'audit' && (
-        <div style={styles.tabContent}>
+        <div style={styles.tabContent} className="admin-tab-content">
           <div
             style={{
               backgroundColor: '#EEF2FF',
@@ -1019,9 +1020,9 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
             </span>
           </div>
 
-          <div style={styles.tableCard}>
+          <div style={styles.tableCard} className="admin-audit-card">
             <div style={styles.tableResponsive}>
-              <table style={styles.table}>
+              <table style={styles.table} className="admin-audit-table">
                 <thead>
                   <tr style={styles.tableHeaderRow}>
                     <th style={styles.th}>Timestamp</th>
@@ -1203,8 +1204,9 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
 
       {/* ── FORENSIC EVENT & POST-ATO MODEL LEARNING INSPECTOR MODAL ── */}
       {inspected && (
-        <div style={styles.modalOverlay} onClick={() => setSelectedEvent(null)}>
+        <div style={styles.modalOverlay} className="admin-modal-overlay" onClick={() => setSelectedEvent(null)}>
           <div
+            className="admin-modal-box admin-inspector-box"
             style={{
               ...styles.modalBox,
               width: '880px',
@@ -1311,7 +1313,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
               </div>
 
               {/* Grid: 1. Who the User Is & 2. Location When Event Happened */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))', gap: '16px' }}>
                 {/* Section 1: Who the User Is */}
                 <div style={{ border: '1px solid #E2E8F0', borderRadius: '10px', padding: '14px', backgroundColor: '#FFFFFF' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
@@ -1320,7 +1322,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
                       1. Who the User Is (Account Identity Profile)
                     </h4>
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '135px 1fr', rowGap: 6, fontSize: 12 }}>
+                  <div className="admin-kv-grid" style={{ display: 'grid', gridTemplateColumns: '135px 1fr', rowGap: 6, fontSize: 12 }}>
                     <span style={{ color: '#64748B', fontWeight: 600 }}>Full Name:</span>
                     <span style={{ color: '#0F172A', fontWeight: 700 }}>{inspected.userDetails.fullName}</span>
 
@@ -1354,7 +1356,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
                       2. Location & Network Context When Event Happened
                     </h4>
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '135px 1fr', rowGap: 6, fontSize: 12 }}>
+                  <div className="admin-kv-grid" style={{ display: 'grid', gridTemplateColumns: '135px 1fr', rowGap: 6, fontSize: 12 }}>
                     <span style={{ color: '#64748B', fontWeight: 600 }}>City & Country:</span>
                     <span style={{ color: '#0F172A', fontWeight: 700 }}>
                       📍 {inspected.geo.city}, {inspected.geo.country} ({inspected.geo.region})
@@ -1395,7 +1397,7 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
                     3. What the User Was Doing That Triggered Suspicious Activity Detection
                   </h4>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '160px 1fr', rowGap: 6, fontSize: 12, color: '#7F1D1D' }}>
+                <div className="admin-kv-grid" style={{ display: 'grid', gridTemplateColumns: '160px 1fr', rowGap: 6, fontSize: 12, color: '#7F1D1D' }}>
                   <span style={{ fontWeight: 700 }}>Triggered Activity:</span>
                   <span style={{ fontWeight: 800, color: '#991B1B' }}>{inspected.triggeredActivity}</span>
 
@@ -1746,8 +1748,8 @@ export default function AdminDashboard({ user, token, onLogout, onSwitchToSeller
 
       {/* ── OVERRIDE MODAL ── */}
       {overrideModal.isOpen && (
-        <div style={styles.modalOverlay}>
-          <div style={styles.modalBox}>
+        <div style={styles.modalOverlay} className="admin-modal-overlay">
+          <div style={styles.modalBox} className="admin-modal-box">
             <div style={styles.modalHeader}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <ShieldCheck size={22} color="#4F46E5" />

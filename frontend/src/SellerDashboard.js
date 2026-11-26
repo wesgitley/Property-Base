@@ -2226,7 +2226,7 @@ export default function SellerDashboard({
       </aside>
 
       {/* ──────────────── 2. MAIN CONTENT AREA ──────────────── */}
-      <div style={styles.mainWrapper}>
+      <div style={styles.mainWrapper} className="seller-main-wrapper">
         {/* Top Header Bar */}
         <header style={styles.topHeader} className="seller-top-header">
           <div style={styles.headerLeft} className="seller-header-left">
@@ -3158,7 +3158,7 @@ export default function SellerDashboard({
                   </p>
                 </div>
               ) : (
-                <div style={styles.offersGrid}>
+                <div style={styles.offersGrid} className="seller-offers-grid">
                   {filteredOffers.map((offer) => {
                     const diff = offer.offer_amount - offer.list_price;
                     const diffPercent = Math.round((diff / offer.list_price) * 100);
@@ -6910,6 +6910,68 @@ export default function SellerDashboard({
           </div>
         </div>
       )}
+
+      {/* ──────────────── MOBILE BOTTOM NAVIGATION (shown only on small screens) ──────────────── */}
+      <nav className="seller-bottom-nav" aria-label="Mobile navigation">
+        <button
+          type="button"
+          className={`seller-bottom-nav-item ${activeNav === 'listings' ? 'active' : ''}`}
+          onClick={() => {
+            setActiveNav('listings');
+            setSelectedProperty(null);
+            setIsMessagesUnlocked(false);
+            setIsSidebarOpen(false);
+          }}
+        >
+          <Building2 size={20} />
+          <span>Listings</span>
+        </button>
+        <button
+          type="button"
+          className={`seller-bottom-nav-item ${activeNav === 'messages' ? 'active' : ''}`}
+          onClick={() => {
+            handleNavigateToMessages();
+            setIsSidebarOpen(false);
+          }}
+        >
+          <MessageSquare size={20} />
+          <span>Messages</span>
+        </button>
+        <button
+          type="button"
+          className="seller-bottom-nav-item seller-bottom-nav-add"
+          onClick={() => {
+            setIsAddModalOpen(true);
+            setIsSidebarOpen(false);
+          }}
+          aria-label="Add New Property"
+        >
+          <span className="seller-bottom-nav-add-icon">
+            <Plus size={22} />
+          </span>
+          <span>Add</span>
+        </button>
+        <button
+          type="button"
+          className={`seller-bottom-nav-item ${activeNav === 'settings' ? 'active' : ''}`}
+          onClick={() => {
+            setActiveNav('settings');
+            setIsMessagesUnlocked(false);
+            setIsSidebarOpen(false);
+          }}
+        >
+          <Settings size={20} />
+          <span>Settings</span>
+        </button>
+        <button
+          type="button"
+          className="seller-bottom-nav-item"
+          onClick={() => setIsSidebarOpen(true)}
+        >
+          <Menu size={20} />
+          <span>More</span>
+        </button>
+      </nav>
     </div>
   );
 }
@@ -7419,7 +7481,7 @@ const styles = {
   // ── Listings Grid & Card Components ──
   listingsGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
     gap: '24px',
   },
   propertyCard: {
@@ -7547,7 +7609,7 @@ const styles = {
   // ── Offers Grid & Card Components ──
   offersGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(460px, 1fr))',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 460px), 1fr))',
     gap: '20px',
   },
   offerCard: {

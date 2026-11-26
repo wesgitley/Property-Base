@@ -369,3 +369,328 @@ code {
     font-size: 38px !important;
   }
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   MOBILE EXPERIENCE LAYER
+   Added on top of the rules above. Later rules win on equal specificity,
+   so anything here intentionally refines the earlier mobile block.
+   ══════════════════════════════════════════════════════════════════════ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img, video, canvas, iframe {
+  max-width: 100%;
+}
+
+/* Bottom nav exists in the DOM on every screen size but is only shown on phones */
+.seller-bottom-nav {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  /* ── SELLER: header becomes a slim, single-row app bar ── */
+  .seller-top-header {
+    flex-wrap: nowrap !important;
+    padding: 10px 14px !important;
+    padding-top: calc(10px + env(safe-area-inset-top)) !important;
+    box-shadow: 0 1px 0 #E2E8F0, 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .seller-header-left {
+    min-width: 0;
+    gap: 10px !important;
+  }
+
+  .seller-header-left > div {
+    min-width: 0;
+  }
+
+  .seller-page-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The bottom bar already has "Add" and "More", so the header stays clean */
+  .seller-header-right,
+  .mobile-hamburger-btn {
+    display: none !important;
+  }
+
+  /* Keep page content clear of the fixed bottom bar */
+  .seller-main-wrapper {
+    width: 100%;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .seller-offers-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  /* Messages: list on top (shorter), conversation below */
+  .seller-messages-split > div:first-child {
+    border-right: none !important;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .seller-messages-split > div:first-child > div:last-child {
+    max-height: 300px !important;
+  }
+
+  /* ── SELLER: bottom navigation bar ── */
+  .seller-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    background-color: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid #E2E8F0;
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .seller-bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 52px;
+    padding: 4px 2px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    color: #64748B;
+    font-size: 11px !important;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .seller-bottom-nav-item.active {
+    color: #4F46E5;
+  }
+
+  .seller-bottom-nav-item.active svg {
+    stroke-width: 2.4;
+  }
+
+  .seller-bottom-nav-add-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-top: -18px;
+    border-radius: 14px;
+    background-color: #4F46E5;
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+  }
+
+  .seller-bottom-nav-add {
+    color: #4F46E5;
+  }
+
+  /* ── ADMIN: header ── */
+  .admin-brand-row {
+    flex-wrap: wrap !important;
+    gap: 6px 8px !important;
+  }
+
+  .admin-nav-sub {
+    display: none !important;
+  }
+
+  .admin-nav-right > button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .admin-profile-chip {
+    width: 100%;
+    order: -1;
+    justify-content: space-between;
+  }
+
+  .admin-profile-chip > div {
+    min-width: 0;
+  }
+
+  /* ── ADMIN: spacing ── */
+  .admin-metrics-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .admin-section-pad {
+    padding: 0 14px 12px !important;
+  }
+
+  .admin-tab-content {
+    padding: 14px 14px 32px !important;
+  }
+
+  .admin-banner {
+    margin: 12px 14px 0 !important;
+  }
+
+  .admin-filter-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .admin-search-box {
+    width: 100% !important;
+  }
+
+  .admin-tier-group {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-tier-group > * {
+    flex-shrink: 0;
+  }
+
+  /* ── ADMIN: flagged-sessions table turns into stacked cards ── */
+  .admin-sessions-card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .admin-sessions-table,
+  .admin-sessions-table tbody,
+  .admin-sessions-table tr,
+  .admin-sessions-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .admin-sessions-table thead {
+    display: none;
+  }
+
+  .admin-sessions-table tr {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    padding: 4px 0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+
+  .admin-sessions-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 14px !important;
+    border-bottom: 1px dashed #F1F5F9;
+    text-align: right !important;
+  }
+
+  .admin-sessions-table td:last-child {
+    border-bottom: none;
+  }
+
+  .admin-sessions-table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    padding-top: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #94A3B8;
+    text-align: left;
+  }
+
+  .admin-sessions-table td > div {
+    min-width: 0;
+    max-width: 72%;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-actions-cell {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .admin-actions-cell::before {
+    margin-bottom: 4px;
+  }
+
+  .admin-actions-cell > div {
+    max-width: 100% !important;
+    justify-content: stretch !important;
+  }
+
+  .admin-actions-cell > div > * {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 9px 10px !important;
+  }
+
+  /* Audit table keeps its columns but scrolls sideways cleanly */
+  .admin-audit-table {
+    min-width: 760px;
+  }
+
+  /* ── ADMIN: modals open as bottom sheets ── */
+  .admin-modal-overlay {
+    padding: 0 !important;
+    align-items: flex-end !important;
+  }
+
+  .admin-modal-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92vh !important;
+    border-radius: 18px 18px 0 0 !important;
+    overflow-y: auto !important;
+  }
+
+  .admin-kv-grid > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .admin-kv-grid {
+    grid-template-columns: 1fr !important;
+    row-gap: 2px !important;
+  }
+
+  .admin-kv-grid > span:nth-child(odd) {
+    margin-top: 6px;
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .admin-metrics-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .seller-bottom-nav-item {
+    font-size: 10px !important;
+  }
+}
